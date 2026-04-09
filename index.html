@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScopeHR | Ontario's Trusted HR Firm for Drivers, Trades & Industrial Staffing</title>
+  <meta name="description" content="Ontario's trusted HR firm for logistics, transportation, manufacturing, and skilled trades. We deliver the right people for the right job — fast.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0f1e;
+      color: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== COLORS ===== */
+    :root {
+      --bg-primary: #0a0f1e;
+      --bg-secondary: #0d1527;
+      --bg-card: #111a2e;
+      --bg-card-hover: #162038;
+      --blue-500: #3b82f6;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-400: #60a5fa;
+      --text-primary: #ffffff;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-subtle: rgba(59, 130, 246, 0.15);
+      --border-card: rgba(59, 130, 246, 0.1);
+      --glow-blue: rgba(59, 130, 246, 0.3);
+    }
+
+    /* ===== GRID BACKGROUND ===== */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ===== FLOATING DOTS ===== */
+    .floating-dot {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      animation: floatDot 8s ease-in-out infinite;
+      z-index: 1;
+    }
+    @keyframes floatDot {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+      50% { transform: translateY(-20px) scale(1.3); opacity: 1; }
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 16px 0;
+      transition: background 0.3s, box-shadow 0.3s, backdrop-filter 0.3s;
+    }
+    .nav.scrolled {
+      background: rgba(10, 15, 30, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(59, 130, 246, 0.1);
+    }
+    .nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: 0.05em;
+      color: #fff;
+    }
+    .nav-logo .hr {
+      color: var(--blue-500);
+      margin-left: 4px;
+    }
+    .nav-logo svg {
+      width: 28px;
+      height: 28px;
+      margin: 0 1px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn-apply {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 22px;
+      background: var(--blue-600);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-apply:hover { background: var(--blue-500); transform: translateY(-1px); }
+
+    /* Mobile hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background: linear-gradient(to bottom, transparent, rgba(10, 15, 30, 0.8));
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      /* Left-aligned as in original */
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      color: var(--blue-400);
+      margin-bottom: 32px;
+      background: rgba(59, 130, 246, 0.05);
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue-500);
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      color: var(--blue-500);
+      display: block;
+    }
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 40px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: var(--blue-600);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: var(--blue-500);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(37, 99, 235, 0.3);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: transparent;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-2px);
+    }
+
+    /* Hero decorative elements */
+    .hero-glow {
+      position: absolute;
+      top: 20%;
+      right: 10%;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 70%);
+      z-index: 0;
+      animation: pulseGlow 6s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* Decorative crosshair lines on hero */
+    .hero-lines {
+      position: absolute;
+      top: 15%;
+      right: 15%;
+      width: 200px;
+      height: 200px;
+      border: 1px solid rgba(59, 130, 246, 0.1);
+      border-radius: 8px;
+      z-index: 1;
+      opacity: 0.5;
+    }
+    .hero-lines::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      right: -80px;
+      width: 150px;
+      height: 150px;
+      border: 1px solid rgba(59, 130, 246, 0.08);
+      border-radius: 8px;
+    }
+
+    /* ===== SECTIONS COMMON ===== */
+    section {
+      position: relative;
+      z-index: 2;
+      padding: 100px 0;
+    }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue-400);
+      margin-bottom: 16px;
+    }
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--blue-500);
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    /* ===== SCOPE FACTOR (3 cards) ===== */
+    .scope-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .scope-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 36px 28px;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .scope-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(59, 130, 246, 0.25);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+    .scope-card-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.1);
+      margin-bottom: 20px;
+    }
+    .scope-card-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--blue-500);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .scope-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .scope-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ===== ROLES WE FILL ===== */
+    #services {
+      background: var(--bg-secondary);
+    }
+    .roles-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .role-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 100px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #fff;
+      transition: border-color 0.3s, transform 0.2s, background 0.3s;
+    }
+    .role-tag:hover {
+      border-color: var(--blue-500);
+      transform: translateY(-2px);
+      background: rgba(59, 130, 246, 0.08);
+    }
+    .role-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue-500);
+      flex-shrink: 0;
+    }
+
+    /* ===== INDUSTRIES ===== */
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .industry-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 32px 24px;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .industry-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(59, 130, 246, 0.25);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+    .industry-card-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.1);
+      margin-bottom: 16px;
+    }
+    .industry-card-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--blue-500);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .industry-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .industry-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ===== WHY SCOPEHR ===== */
+    #about {
+      background: var(--bg-secondary);
+    }
+    .why-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .why-text p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .stat-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .stat-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+    .stat-number {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--blue-500);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ===== PORTAL SECTION ===== */
+    .portal-section {
+      background: var(--bg-primary);
+    }
+    .portal-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 800px;
+    }
+    .portal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 36px 28px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .portal-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59, 130, 246, 0.2);
+    }
+    .portal-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .portal-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .btn-portal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      background: var(--blue-600);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-portal:hover {
+      background: var(--blue-500);
+      transform: translateY(-1px);
+    }
+    .btn-portal-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-portal-subtle:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    /* ===== CONTACT / LET'S TALK ===== */
+    #contact {
+      background: var(--bg-secondary);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .contact-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .contact-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59, 130, 246, 0.2);
+    }
+    .contact-item-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .contact-item-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.5;
+    }
+    .contact-item-value a {
+      color: var(--blue-400);
+      transition: color 0.2s;
+    }
+    .contact-item-value a:hover { color: var(--blue-500); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      position: relative;
+      z-index: 2;
+      padding: 32px 0;
+      border-top: 1px solid rgba(59, 130, 246, 0.08);
+      background: var(--bg-primary);
+    }
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    footer p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== MOBILE RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .scope-cards { grid-template-columns: repeat(2, 1fr); }
+      .industries-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-content { grid-template-columns: 1fr; gap: 40px; }
+      .contact-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { 
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(10, 15, 30, 0.98);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        z-index: 999;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 1.1rem; }
+      .nav-toggle { display: flex; z-index: 1001; }
+      .hero { min-height: auto; padding: 140px 0 80px; }
+      .hero h1 { font-size: 2.4rem; }
+      .scope-cards { grid-template-columns: 1fr; }
+      .industries-grid { grid-template-columns: 1fr; }
+      .portal-cards { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      section { padding: 60px 0; }
+      .hero-lines { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2rem; }
+      .hero-buttons { flex-direction: column; }
+      .hero-buttons a { text-align: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Grid Background -->
+<div class="grid-bg"></div>
+
+<!-- Floating Dots -->
+<div class="floating-dot" style="top: 30%; right: 35%; background: #f59e0b; animation-delay: 0s;"></div>
+<div class="floating-dot" style="top: 45%; right: 18%; background: #3b82f6; animation-delay: 2s;"></div>
+<div class="floating-dot" style="top: 60%; left: 25%; background: #3b82f6; animation-delay: 4s;"></div>
+<div class="floating-dot" style="top: 20%; left: 60%; background: #22c55e; animation-delay: 1s;"></div>
+
+<!-- Navigation -->
+<nav class="nav" id="navbar">
+  <div class="container">
+    <a href="#" class="nav-logo" aria-label="ScopeHR Home">
+      <span>SC</span>
+      <!-- Crosshair/Bullseye O icon -->
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="14" cy="14" r="11" stroke="#3b82f6" stroke-width="2"/>
+        <circle cx="14" cy="14" r="6" stroke="#3b82f6" stroke-width="1.5"/>
+        <circle cx="14" cy="14" r="2" fill="#3b82f6"/>
+        <line x1="14" y1="0" x2="14" y2="6" stroke="#3b82f6" stroke-width="1.5"/>
+        <line x1="14" y1="22" x2="14" y2="28" stroke="#3b82f6" stroke-width="1.5"/>
+        <line x1="0" y1="14" x2="6" y2="14" stroke="#3b82f6" stroke-width="1.5"/>
+        <line x1="22" y1="14" x2="28" y2="14" stroke="#3b82f6" stroke-width="1.5"/>
+      </svg>
+      <span>PE</span>
+      <span class="hr">HR</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://portal.scopehr.ca" style="color: var(--blue-400);">Staff Portal</a></li>
+      <li><a href="https://portal.scopehr.ca/join" class="btn-apply">Apply Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-lines"></div>
+  <div class="container">
+    <div class="hero-content fade-up">
+      <div class="hero-badge">Ontario's Trusted HR Firm</div>
+      <h1>Our Talent Is<span>Finding Yours</span></h1>
+      <p>Ontario's trusted HR firm for logistics, transportation, manufacturing, and skilled trades. We deliver the right people for the right job — fast.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">
+          I Need Workers
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://portal.scopehr.ca/join" class="btn-secondary">
+          I Need a Job
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The Scope Factor -->
+<section id="scope-factor">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">What Sets Us Apart</div>
+      <h2 class="section-title">The Scope Factor</h2>
+    </div>
+    <div class="scope-cards">
+      <div class="scope-card fade-up">
+        <div class="scope-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Unrivaled Staffing Services</h3>
+        <p>We provide flexible staffing solutions with the most qualified talent, boosting your efficiency and profitability. Temporary, permanent, and temp-to-perm placements tailored to your operation.</p>
+      </div>
+      <div class="scope-card fade-up" style="transition-delay: 0.1s;">
+        <div class="scope-card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>24/7 Dedicated Support</h3>
+        <p>Our team works around the clock to maintain the highest standard of client satisfaction, delivering top-notch workforce on demand. When you need people, we answer.</p>
+      </div>
+      <div class="scope-card fade-up" style="transition-delay: 0.2s;">
+        <div class="scope-card-icon">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Financial Benefits</h3>
+        <p>Highly competitive rates, payroll cost-cutting initiatives, and an efficient workforce. We help our clients immediately boost profits while reducing HR overhead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Roles We Fill -->
+<section id="services">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Our Expertise</div>
+      <h2 class="section-title">Roles We Fill</h2>
+      <p class="section-subtitle">Specialized recruitment across Ontario's toughest-to-fill positions</p>
+    </div>
+    <div class="roles-grid fade-up">
+      <div class="role-tag">AZ/DZ Drivers</div>
+      <div class="role-tag">310T Mechanics</div>
+      <div class="role-tag">Skilled Trades</div>
+      <div class="role-tag">Forklift Operators</div>
+      <div class="role-tag">Warehouse Staff</div>
+      <div class="role-tag">General Labour</div>
+      <div class="role-tag">Manufacturing</div>
+      <div class="role-tag">Logistics & Distribution</div>
+    </div>
+  </div>
+</section>
+
+<!-- Industries We Serve -->
+<section id="industries">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Sector Focus</div>
+      <h2 class="section-title">Industries We Serve</h2>
+      <p class="section-subtitle">Deep expertise across Ontario and BC's industrial backbone</p>
+    </div>
+    <div class="industries-grid">
+      <div class="industry-card fade-up">
+        <div class="industry-card-icon">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3>Transportation & Freight</h3>
+        <p>AZ/DZ drivers, owner-operators, fleet staffing</p>
+      </div>
+      <div class="industry-card fade-up" style="transition-delay: 0.1s;">
+        <div class="industry-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M5 20V8l7-5 7 5v12"/><path d="M9 20v-6h6v6"/></svg>
+        </div>
+        <h3>Manufacturing</h3>
+        <p>Assembly, machine operators, production line workers</p>
+      </div>
+      <div class="industry-card fade-up" style="transition-delay: 0.2s;">
+        <div class="industry-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>Construction & Skilled Trades</h3>
+        <p>Electricians, millwrights, welders, heavy equipment</p>
+      </div>
+      <div class="industry-card fade-up" style="transition-delay: 0.1s;">
+        <div class="industry-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        <h3>Food Production & Processing</h3>
+        <p>Line workers, QA, sanitation, warehouse</p>
+      </div>
+      <div class="industry-card fade-up" style="transition-delay: 0.2s;">
+        <div class="industry-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <h3>Warehousing & Distribution</h3>
+        <p>Forklift, picker/packer, shipping/receiving</p>
+      </div>
+      <div class="industry-card fade-up" style="transition-delay: 0.3s;">
+        <div class="industry-card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <h3>General Industrial</h3>
+        <p>Labour-ready workforce for any industrial operation</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why ScopeHR -->
+<section id="about">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Our Approach</div>
+      <h2 class="section-title">Why ScopeHR</h2>
+    </div>
+    <div class="why-content">
+      <div class="why-text fade-up">
+        <p>At ScopeHR, we use specialized techniques and expertise to assist employers in recruiting effectively and efficiently. We use a wide assortment of procedures and measures in order to provide extraordinary personnel to our clients. Our main goal and guarantee is providing the right talent for the right job.</p>
+        <p>We're not a staffing agency that throws bodies at a problem. We're an HR firm that takes the time to understand your operation, vet candidates thoroughly, and deliver people who actually show up and perform.</p>
+      </div>
+      <div class="stats-grid fade-up" style="transition-delay: 0.15s;">
+        <div class="stat-item">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Workers Placed Annually</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Support Available</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">Client Retention Rate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">10+</div>
+          <div class="stat-label">Industries Served</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Staff & Client Portal -->
+<section class="portal-section" id="portal">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Portal Access</div>
+      <h2 class="section-title">Already Working With Us?</h2>
+    </div>
+    <div class="portal-cards fade-up">
+      <div class="portal-card">
+        <h3>Staff Portal</h3>
+        <p>Access your shifts, sign your agreement, and view your pay.</p>
+        <a href="https://portal.scopehr.ca" class="btn-portal">
+          Go to Staff Portal
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="portal-card">
+        <h3>Employers</h3>
+        <p>Manage your workforce, approve hours, and track invoices.</p>
+        <a href="https://portal.scopehr.ca/admin" class="btn-portal-subtle">Client Dashboard →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Let's Talk / Contact -->
+<section id="contact">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Talk</h2>
+      <p class="section-subtitle">Whether you need one driver or a full crew, we're ready.</p>
+    </div>
+    <div class="contact-grid fade-up">
+      <div class="contact-item">
+        <div class="contact-item-label">Toll Free</div>
+        <div class="contact-item-value"><a href="tel:18666198290">1 (866) 619-8290</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Local</div>
+        <div class="contact-item-value"><a href="tel:9052748515">(905) 274-8515</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Email</div>
+        <div class="contact-item-value"><a href="mailto:contact@scopeHR.ca">contact@scopeHR.ca</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Office</div>
+        <div class="contact-item-value">50 Corstate Ave, Vaughan, ON</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <a href="#" class="nav-logo" aria-label="ScopeHR Home" style="font-size: 1.2rem;">
+      <span>SC</span>
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width: 22px; height: 22px;">
+        <circle cx="14" cy="14" r="11" stroke="#3b82f6" stroke-width="2"/>
+        <circle cx="14" cy="14" r="6" stroke="#3b82f6" stroke-width="1.5"/>
+        <circle cx="14" cy="14" r="2" fill="#3b82f6"/>
+        <line x1="14" y1="0" x2="14" y2="6" stroke="#3b82f6" stroke-width="1.5"/>
+        <line x1="14" y1="22" x2="14" y2="28" stroke="#3b82f6" stroke-width="1.5"/>
+        <line x1="0" y1="14" x2="6" y2="14" stroke="#3b82f6" stroke-width="1.5"/>
+        <line x1="22" y1="14" x2="28" y2="14" stroke="#3b82f6" stroke-width="1.5"/>
+      </svg>
+      <span>PE</span>
+      <span class="hr">HR</span>
+    </a>
+    <p>&copy; 2026 ScopeHR. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('active');
+    navLinks.classList.toggle('open');
+  });
+  // Close mobile nav on link click
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navToggle.classList.remove('active');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Intersection Observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Animate stat numbers on scroll
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const text = el.textContent;
+        const numMatch = text.match(/(\d+)/);
+        if (numMatch) {
+          const target = parseInt(numMatch[1]);
+          const suffix = text.replace(numMatch[1], '');
+          let current = 0;
+          const step = Math.max(1, Math.floor(target / 40));
+          const interval = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              current = target;
+              clearInterval(interval);
+            }
+            el.textContent = current + suffix;
+          }, 30);
+        }
+        statObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.stat-number').forEach(el => statObserver.observe(el));
+</script>
+
+</body>
+</html>
